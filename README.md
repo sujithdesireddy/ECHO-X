@@ -17,7 +17,7 @@ The project has an initial **Kotlin Multiplatform application scaffold** for And
 - [Build Guide](docs/BUILDING.md) — requirements and build commands.
 - [Third-party Notices](docs/THIRD_PARTY_NOTICES.md) — external libraries and license notes.
 - [Windows Playback Evaluation](docs/WINDOWS_PLAYBACK_EVALUATION.md) — backend trade-offs and selection criteria.
-- [ADR 0001](docs/decisions/0001-platform-and-architecture.md) — initial cross-platform architecture decision.
+- [ADR 0001](docs/decisions/0001-platform-and-architecture.md) — initial cross-platform architecture decision.\n- [ADR 0002](docs/decisions/0002-windows-playback-adapter.md) — provisional Windows LibVLC playback adapter.
 
 ## Guiding principles
 
@@ -43,7 +43,7 @@ These are proposals until validated in working prototypes. See [TECH_STACK.md](T
 
 ## Development status
 
-The app shell includes shared Listen, Library, Search, Now Playing, and Settings screens. The shared queue controller covers next/previous selection, shuffle, and repeat rules, with common unit tests. Android has a MediaStore scanner, runtime audio permission handling, and basic local play/pause connected to a Media3 playback service/controller. Windows has folder selection, audio-file discovery, and metadata extraction. Build verification is ongoing; physical-device playback validation and the Windows playback backend remain open.
+The app shell includes shared Listen, Library, Search, Now Playing, and Settings screens. The shared queue controller covers next/previous selection, shuffle, and repeat rules, with common unit tests. Android has a MediaStore scanner, runtime audio permission handling, and basic local play/pause connected to a Media3 playback service/controller. Windows has folder selection, audio-file discovery, metadata extraction, and a provisional LibVLC/JNA play/pause adapter that currently requires 64-bit VLC to be installed. Build verification is ongoing; physical Windows playback tests and installer packaging remain open.
 
 ## Responsible integrations
 
