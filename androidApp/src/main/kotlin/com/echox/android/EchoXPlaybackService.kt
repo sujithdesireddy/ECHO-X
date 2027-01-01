@@ -8,7 +8,7 @@ import androidx.media3.session.MediaSessionService
 
 /**
  * Owns the Android player outside the Activity lifecycle.
- * UI controllers will connect through MediaController in the playback integration milestone.
+ * The Activity connects through MediaController; this service owns playback beyond the Activity lifecycle.
  */
 class EchoXPlaybackService : MediaSessionService() {
     private var mediaSession: MediaSession? = null
