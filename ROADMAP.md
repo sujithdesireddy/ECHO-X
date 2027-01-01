@@ -6,20 +6,20 @@ Phases are ordered by dependency, not fixed calendar dates. Each phase should en
 - [x] Define vision, platforms, principles, and first-release boundaries.
 - [x] Draft architecture, stack, and phased roadmap.
 - [x] Review and accept the initial platform and architecture direction (ADR 0001).
-- [ ] Generate a minimal Kotlin Multiplatform project from the official template.
-- [ ] Record prototype findings and architecture decisions.
+- [x] Create the Kotlin Multiplatform Gradle project and Gradle wrapper.
+- [x] Record the initial platform and architecture decision.
 
-**Exit:** scope is clear and the starter build runs.
+**Exit:** scope is clear; the Windows desktop compile is verified in GitHub Actions. Android build verification remains open.
 
 ## Phase 1 — App foundation
-- [ ] Configure Android and Windows targets.
+- [x] Configure Android and Windows application entry points.
 - [ ] Add Compose navigation and a small design system.
 - [ ] Establish coroutine, state, and dependency-injection conventions.
 - [ ] Add SQLDelight and the first schema migration.
-- [ ] Add CI for compilation and tests.
-- [ ] Create Home, Library, Search, Now Playing, and Settings shells.
+- [x] Add CI jobs for Windows compilation and Android debug packaging (Android SDK setup still being corrected).
+- [x] Create an initial shared Compose app shell and sample library preview.
 
-**Exit:** both targets launch and navigate cleanly.
+**Exit:** both targets build and navigate cleanly; Android build verification remains open.
 
 ## Phase 2 — Local library
 - [ ] Implement Android media access and user-selected folder access.
@@ -34,7 +34,7 @@ Phases are ordered by dependency, not fixed calendar dates. Each phase should en
 ## Phase 3 — Playback
 - [ ] Integrate Android Media3.
 - [ ] Prototype and select the Windows playback backend.
-- [ ] Implement queue, play/pause, seek, next/previous, shuffle, and repeat.
+- [x] Implement platform-independent queue state, next/previous, shuffle, and repeat rules (unit tests added).\n- [ ] Connect queue state to real platform playback engines and implement play/pause/seek.
 - [ ] Add Android background playback and media-session controls.
 - [ ] Add Windows media keys and keyboard shortcuts where supported.
 - [ ] Handle missing files, interruptions, and playback errors.
