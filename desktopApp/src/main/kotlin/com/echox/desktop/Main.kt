@@ -10,21 +10,47 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.util.concurrent.Executors
 import javax.swing.JFileChooser
+import javax.swing.JOptionPane
 import javax.swing.SwingUtilities
 import javax.swing.filechooser.FileSystemView
 
 private val scanExecutor = Executors.newSingleThreadExecutor()
+private val playbackEngine = WindowsLibVlcPlayer()
 private val supportedAudioExtensions = setOf("mp3", "flac", "wav", "m4a", "aac", "ogg", "opus", "wma", "aiff", "aif", "dsf")
 
 fun main() = application {
     Window(
         onCloseRequest = {
             scanExecutor.shutdownNow()
+            playbackEngine.release()
             exitApplication()
         },
         title = "EchoX"
     ) {
-        EchoXApp(onScanLibrary = ::chooseAndScanFolder)
+        EchoXApp(
+            onScanLibrary = ::chooseAndScanFolder,
+            onTogglePlayback = ::togglePlayback
+        )
+    }
+}
+
+private fun togglePlayback(track: Track) {
+    try {
+        playbackEngine.toggle(track)
+    } catch (error: Exception) {
+        JOptionPane.showMessageDialog(
+            null,
+            error.message ?: "Windows playback could not be started.",
+            "EchoX playback",
+            JOptionPane.WARNING_MESSAGE
+        )
+    } catch (error: LinkageError) {
+        JOptionPane.showMessageDialog(
+            null,
+            "LibVLC could not be loaded. Install the 64-bit VLC desktop application.",
+            "EchoX playback",
+            JOptionPane.WARNING_MESSAGE
+        )
     }
 }
 
