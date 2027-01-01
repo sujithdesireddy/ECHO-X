@@ -115,7 +115,7 @@ fun EchoXApp(
                         }
                     }
                     AppTab.NOW_PLAYING -> {
-                        ScreenHeading("Now playing", "Playback will connect here in the next milestone.")
+                        ScreenHeading("Now playing", if (onTogglePlayback != null) "Choose PLAY / PAUSE from the mini player." else "Windows playback integration is coming next.")
                         Spacer(Modifier.height(30.dp))
                         if (selectedTrack == null) {
                             EmptyState("Nothing selected yet", "Choose a track from your library.")
@@ -236,7 +236,7 @@ private fun MiniPlayer(track: Track, onOpen: () -> Unit, onPlay: ((Track) -> Uni
         Column(modifier = Modifier.weight(1f)) {
             Text("SELECTED TRACK", color = Accent, fontSize = 9.sp, letterSpacing = 1.4.sp, fontWeight = FontWeight.Bold)
             Text(track.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-            Text("Playback engine not connected yet", color = Muted, fontSize = 10.sp)
+            Text(if (onPlay != null) "Android playback ready" else "Windows playback coming soon", color = Muted, fontSize = 10.sp)
         }
         if (onPlay != null && track.sourceUri != null) {
             Text(
