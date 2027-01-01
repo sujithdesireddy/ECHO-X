@@ -41,7 +41,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             EchoXApp(
                 onScanLibrary = ::requestLibraryScan,
-                onPlayTrack = ::toggleTrack
+                onTogglePlayback = ::toggleTrack
             )
         }
     }
