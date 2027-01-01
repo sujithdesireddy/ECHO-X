@@ -41,7 +41,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             EchoXApp(
                 onScanLibrary = ::requestLibraryScan,
-                onPlayTrack = ::playTrack
+                onPlayTrack = ::toggleTrack
             )
         }
     }
@@ -66,10 +66,15 @@ class MainActivity : ComponentActivity() {
         }, mainExecutor)
     }
 
-    private fun playTrack(track: Track) {
-        if (track.sourceUri == null) return
-        pendingTrack = track
+    private fun toggleTrack(track: Track) {
+        val uri = track.sourceUri ?: return
         val controller = mediaController
+        if (controller?.currentMediaItem?.localConfiguration?.uri?.toString() == uri) {
+            if (controller.isPlaying) controller.pause() else controller.play()
+            return
+        }
+
+        pendingTrack = track
         if (controller != null) {
             startTrack(track)
         } else {
