@@ -79,7 +79,7 @@ These are sketches to guide implementation, not frozen APIs. Provider search res
 
 ## 5. Playback
 - **Android:** use AndroidX Media3 / ExoPlayer. The app now has a MediaSessionService, MediaStore scanner, runtime audio permission handling, and a basic UI play/pause path through MediaController. Validate background playback, audio focus, interruptions, noisy-output events, and lifecycle on real devices.
-- **Windows:** prototype options such as libVLC and Windows Media Foundation. Compare format support, seeking, gapless behavior, metadata, output devices, packaging size, licensing, and maintenance before selecting one.
+- **Windows:** the initial adapter calls the LibVLC C API directly through JNA and currently expects a separately installed 64-bit VLC desktop application. It avoids the GPLv3 vlcj wrapper; LibVLC itself is LGPL-2.1. Physical playback validation, installer bundling, plugin packaging, and license review remain open. Revisit Windows Media Foundation if the external VLC requirement is not acceptable.
 - **Shared rules:** queue semantics, shuffle/repeat state, and playback models belong in common code. Decoding, buffering, output, and OS integration belong in platform adapters.
 - Missing files and stream failures must not crash the queue. Do not claim bit-perfect or gapless output until verified per backend.
 
