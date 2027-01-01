@@ -1,0 +1,43 @@
+# Gradle
+.gradle/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Kotlin / IntelliJ
+*.class
+*.iml
+.idea/
+out/
+
+# Android
+local.properties
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+
+# Compose Desktop / packaging outputs
+composeApp/build/
+package/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+secrets/
+local.properties
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Editor / OS
+.vscode/
+*.swp
+*.swo
