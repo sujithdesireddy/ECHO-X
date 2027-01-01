@@ -16,7 +16,7 @@ import java.nio.file.Paths
  * Packaging the LibVLC runtime and its plugins is a separate release task.
  */
 class WindowsLibVlcPlayer {
-    private interface LibVlc : Library {
+    interface LibVlc : Library {
         fun libvlc_new(argc: Int, argv: Array<String>): Pointer?
         fun libvlc_release(instance: Pointer)
         fun libvlc_media_new_path(instance: Pointer, path: String): Pointer?
