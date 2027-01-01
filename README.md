@@ -41,7 +41,7 @@ These are proposals until validated in working prototypes. See [TECH_STACK.md](T
 
 ## Development status
 
-The first app shell is in place: shared track model, preview library, Compose interface, Android entry point, Windows desktop entry point, and CI build workflow. The next milestone is build verification followed by real local-file discovery and playback prototypes.
+The first app shell is in place: shared track model, preview library, Compose interface, Android entry point, Windows desktop entry point, and CI build workflow. A platform-independent queue controller now covers next/previous selection, shuffle, and repeat rules, with common unit tests. Windows compilation has passed in GitHub Actions; Android SDK setup is still being resolved. Real local-file discovery and audio playback remain upcoming milestones.
 
 ## Responsible integrations
 
