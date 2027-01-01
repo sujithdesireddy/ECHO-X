@@ -78,7 +78,7 @@ interface MusicProvider {
 These are sketches to guide implementation, not frozen APIs. Provider search results must not automatically be treated as playable tracks. Model capabilities explicitly: metadata, playlist operations, external playback, or in-app playback. The initial shared `QueueController` now implements queue selection, repeat-one/all/off, and shuffle selection without depending on a platform audio engine. It is intentionally not a player: platform adapters must consume its selected items and report actual playback state.
 
 ## 5. Playback
-- **Android:** use AndroidX Media3 / ExoPlayer. The app now has a MediaSessionService foundation and a MediaStore scanner with runtime audio permission handling. Next, connect UI controls through MediaController and validate background playback, audio focus, interruptions, noisy-output events, and lifecycle on real devices.
+- **Android:** use AndroidX Media3 / ExoPlayer. The app now has a MediaSessionService, MediaStore scanner, runtime audio permission handling, and a basic UI play/pause path through MediaController. Validate background playback, audio focus, interruptions, noisy-output events, and lifecycle on real devices.
 - **Windows:** prototype options such as libVLC and Windows Media Foundation. Compare format support, seeking, gapless behavior, metadata, output devices, packaging size, licensing, and maintenance before selecting one.
 - **Shared rules:** queue semantics, shuffle/repeat state, and playback models belong in common code. Decoding, buffering, output, and OS integration belong in platform adapters.
 - Missing files and stream failures must not crash the queue. Do not claim bit-perfect or gapless output until verified per backend.
