@@ -38,7 +38,7 @@ private enum class AppTab(val label: String) {
 @Composable
 fun EchoXApp(
     onScanLibrary: (((List<Track>) -> Unit) -> Unit)? = null,
-    onPlayTrack: ((Track) -> Unit)? = null
+    onTogglePlayback: ((Track) -> Unit)? = null
 ) {
     var selectedTab by remember { mutableStateOf(AppTab.LISTEN) }
     var selectedTrack by remember { mutableStateOf<Track?>(null) }
@@ -135,7 +135,7 @@ fun EchoXApp(
 
                 Spacer(Modifier.weight(1f))
                 if (selectedTrack != null) {
-                    MiniPlayer(selectedTrack!!, onOpen = { selectedTab = AppTab.NOW_PLAYING }, onPlay = onPlayTrack)
+                    MiniPlayer(selectedTrack!!, onOpen = { selectedTab = AppTab.NOW_PLAYING }, onPlay = onTogglePlayback)
                     Spacer(Modifier.height(12.dp))
                 }
                 Row(
@@ -240,7 +240,7 @@ private fun MiniPlayer(track: Track, onOpen: () -> Unit, onPlay: ((Track) -> Uni
         }
         if (onPlay != null && track.sourceUri != null) {
             Text(
-                "PLAY",
+                "PLAY / PAUSE",
                 color = Accent,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
