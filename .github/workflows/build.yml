@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   desktop:
-    name: Windows desktop compile
+    name: Windows desktop compile and shared tests
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,8 +21,8 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
-      - name: Compile desktop app
-        run: .\\gradlew.bat :desktopApp:compileKotlin
+      - name: Compile desktop app and run shared tests
+        run: .\\gradlew.bat :desktopApp:compileKotlin :shared:jvmTest
 
   android:
     name: Android debug build
@@ -37,10 +37,13 @@ jobs:
       - name: Install Android platform
         shell: bash
         run: |
-          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          fi
           test -n "$SDKMANAGER"
-          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" --licenses
           "$SDKMANAGER" "platforms;android-37"
       - name: Build Android debug APK
         run: ./gradlew :androidApp:assembleDebug
