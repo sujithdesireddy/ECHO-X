@@ -23,7 +23,7 @@ Phases are ordered by dependency, not fixed calendar dates. Each phase should en
 
 ## Phase 2 — Local library
 - [x] Add an Android MediaStore scanner with runtime audio permission handling.\n- [ ] Add Android user-selected folder access and verify scanning on physical devices.
-- [ ] Implement Windows folder selection and scanning.
+- [x] Implement Windows folder selection and basic audio-file discovery.\n- [x] Read common audio tags and duration on Windows using Jaudiotagger (artwork extraction remains open).
 - [ ] Read common audio metadata and artwork.
 - [ ] Persist library records and scan state.
 - [ ] Browse songs, albums, and artists.
