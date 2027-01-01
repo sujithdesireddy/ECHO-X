@@ -236,7 +236,7 @@ private fun MiniPlayer(track: Track, onOpen: () -> Unit, onPlay: ((Track) -> Uni
         Column(modifier = Modifier.weight(1f)) {
             Text("SELECTED TRACK", color = Accent, fontSize = 9.sp, letterSpacing = 1.4.sp, fontWeight = FontWeight.Bold)
             Text(track.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-            Text(if (onPlay != null) "Android playback ready" else "Windows playback coming soon", color = Muted, fontSize = 10.sp)
+            Text(if (onPlay != null) "Playback ready" else "Playback unavailable on this platform", color = Muted, fontSize = 10.sp)
         }
         if (onPlay != null && track.sourceUri != null) {
             Text(
