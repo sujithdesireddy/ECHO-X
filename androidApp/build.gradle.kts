@@ -6,6 +6,8 @@ dependencies {
     implementation(projects.shared)
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.session)
 }
 android {
     namespace = "com.echox.android"
