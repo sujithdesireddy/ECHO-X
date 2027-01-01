@@ -15,6 +15,7 @@ The project has an initial **Kotlin Multiplatform application scaffold** for And
 - [Contributing](CONTRIBUTING.md) — contribution and change guidelines.
 - [Provider Integration Policy](docs/PROVIDER_INTEGRATION_POLICY.md) — rules for compliant service integrations.
 - [Build Guide](docs/BUILDING.md) — requirements and build commands.
+- [Third-party Notices](docs/THIRD_PARTY_NOTICES.md) — external libraries and license notes.
 - [ADR 0001](docs/decisions/0001-platform-and-architecture.md) — initial cross-platform architecture decision.
 
 ## Guiding principles
@@ -41,7 +42,7 @@ These are proposals until validated in working prototypes. See [TECH_STACK.md](T
 
 ## Development status
 
-The first app shell now includes shared Listen, Library, Search, Now Playing, and Settings screens. The shared queue controller covers next/previous selection, shuffle, and repeat rules, with common unit tests. Android has a MediaStore scanner with runtime audio permission handling and a Media3 playback-service foundation. Windows compilation and shared queue tests have passed in GitHub Actions; the Android debug build is being verified. Actual playback controls and the Windows audio backend are still upcoming.
+The app shell includes shared Listen, Library, Search, Now Playing, and Settings screens. The shared queue controller covers next/previous selection, shuffle, and repeat rules, with common unit tests. Android has a MediaStore scanner, runtime audio permission handling, and a Media3 playback-service/controller foundation. Windows has folder selection, audio-file discovery, and metadata extraction. Build verification is ongoing; physical-device playback validation and the Windows playback backend remain open.
 
 ## Responsible integrations
 
