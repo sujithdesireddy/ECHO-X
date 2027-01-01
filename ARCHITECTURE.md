@@ -75,7 +75,7 @@ interface MusicProvider {
 }
 ```
 
-These are sketches to guide implementation, not frozen APIs. Provider search results must not automatically be treated as playable tracks. Model capabilities explicitly: metadata, playlist operations, external playback, or in-app playback.
+These are sketches to guide implementation, not frozen APIs. Provider search results must not automatically be treated as playable tracks. Model capabilities explicitly: metadata, playlist operations, external playback, or in-app playback. The initial shared `QueueController` now implements queue selection, repeat-one/all/off, and shuffle selection without depending on a platform audio engine. It is intentionally not a player: platform adapters must consume its selected items and report actual playback state.
 
 ## 5. Playback
 - **Android:** use AndroidX Media3 / ExoPlayer. Use MediaSessionService for background playback and system transport controls. Handle audio focus, interruptions, noisy-output events, and lifecycle.
