@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
@@ -26,47 +27,105 @@ private val Panel = Color(0xFF1A1C24)
 private val Muted = Color(0xFF9A9CAA)
 private val Accent = Color(0xFFB6A4FF)
 
+private enum class AppTab(val label: String) {
+    LISTEN("Listen"),
+    LIBRARY("Library"),
+    SEARCH("Search"),
+    NOW_PLAYING("Playing"),
+    SETTINGS("Settings")
+}
+
 @Composable
 fun EchoXApp() {
-    var selectedTab by remember { mutableStateOf("Listen") }
-    MaterialTheme(colorScheme = darkColorScheme(
-        background = Ink, surface = Panel, primary = Accent,
-        onBackground = Color(0xFFF4F2FA), onSurface = Color(0xFFF4F2FA)
-    )) {
-        Surface(Modifier.fillMaxSize(), color = Ink) {
-            Column(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 22.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Column {
-                        Text("ECHOX", color = Accent, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.sp)
-                        Text("Your sound, your space.", color = Muted, fontSize = 13.sp)
+    var selectedTab by remember { mutableStateOf(AppTab.LISTEN) }
+    var selectedTrack by remember { mutableStateOf<Track?>(null) }
+    var searchQuery by remember { mutableStateOf("") }
+
+    MaterialTheme(
+        colorScheme = darkColorScheme(
+            background = Ink,
+            surface = Panel,
+            primary = Accent,
+            onBackground = Color(0xFFF4F2FA),
+            onSurface = Color(0xFFF4F2FA)
+        )
+    ) {
+        Surface(modifier = Modifier.fillMaxSize(), color = Ink) {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 20.dp)
+            ) {
+                Header()
+                Spacer(Modifier.height(30.dp))
+
+                when (selectedTab) {
+                    AppTab.LISTEN -> {
+                        ScreenHeading("Good music. No noise.", "A quieter place for the music you love.")
+                        Spacer(Modifier.height(24.dp))
+                        ScreenHeading("Recently added", "A small preview library for the first build.")
+                        Spacer(Modifier.height(12.dp))
+                        TrackList(SampleLibrary.tracks.take(3)) { selectedTrack = it }
                     }
-                    Text("•••", color = Muted, fontSize = 22.sp)
-                }
-                Spacer(Modifier.height(34.dp))
-                Text(if (selectedTab == "Library") "Your library" else "Good music. No noise.", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.SemiBold)
-                Spacer(Modifier.height(8.dp))
-                Text(if (selectedTab == "Library") "A home for everything you listen to." else "Pick a track and settle into the moment.", color = Muted, fontSize = 14.sp)
-                Spacer(Modifier.height(26.dp))
-                Text("RECENTLY ADDED", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
-                Spacer(Modifier.height(12.dp))
-                LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(SampleLibrary.tracks, key = { it.id }) { track ->
-                        TrackRow(track) { selectedTab = "Now playing" }
+                    AppTab.LIBRARY -> {
+                        ScreenHeading("Your library", "Your collection, organized your way.")
+                        Spacer(Modifier.height(20.dp))
+                        TrackList(SampleLibrary.tracks) { selectedTrack = it }
+                    }
+                    AppTab.SEARCH -> {
+                        ScreenHeading("Find your sound", "Search your music collection.")
+                        Spacer(Modifier.height(14.dp))
+                        OutlinedTextField(
+                            value = searchQuery,
+                            onValueChange = { searchQuery = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            placeholder = { Text("Search songs, artists, albums…", color = Muted) },
+                            shape = RoundedCornerShape(14.dp)
+                        )
+                        Spacer(Modifier.height(14.dp))
+                        val matches = SampleLibrary.tracks.filter {
+                            it.title.contains(searchQuery, ignoreCase = true) ||
+                                it.artist.contains(searchQuery, ignoreCase = true) ||
+                                it.album.contains(searchQuery, ignoreCase = true)
+                        }
+                        TrackList(matches) { selectedTrack = it }
+                    }
+                    AppTab.NOW_PLAYING -> {
+                        ScreenHeading("Now playing", "Playback will connect here in the next milestone.")
+                        Spacer(Modifier.height(30.dp))
+                        if (selectedTrack == null) {
+                            EmptyState("Nothing selected yet", "Choose a track from your library.")
+                        } else {
+                            TrackDetail(selectedTrack!!)
+                        }
+                    }
+                    AppTab.SETTINGS -> {
+                        ScreenHeading("Settings", "Simple controls. Your music stays yours.")
+                        Spacer(Modifier.height(18.dp))
+                        SettingRow("Library", "Local-first. No account required.")
+                        SettingRow("Privacy", "Your collection stays on your device.")
+                        SettingRow("Playback", "Platform audio engines are coming next.")
+                        SettingRow("Appearance", "EchoX dark theme preview")
                     }
                 }
-                Row(Modifier.fillMaxWidth().background(Color(0xFF242331), RoundedCornerShape(16.dp)).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("READY WHEN YOU ARE", color = Accent, fontSize = 9.sp, letterSpacing = 1.4.sp, fontWeight = FontWeight.Bold)
-                        Text("Choose a song to begin", color = Color.White, fontSize = 13.sp)
-                    }
-                    Text("▶", color = Accent, fontSize = 18.sp)
+
+                Spacer(Modifier.weight(1f))
+                if (selectedTrack != null) {
+                    MiniPlayer(selectedTrack!!) { selectedTab = AppTab.NOW_PLAYING }
+                    Spacer(Modifier.height(12.dp))
                 }
-                Spacer(Modifier.height(14.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    listOf("Listen", "Library", "Search").forEach { tab ->
-                        Text(tab, color = if (selectedTab == tab) Accent else Muted, fontSize = 13.sp,
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    AppTab.entries.forEach { tab ->
+                        Text(
+                            text = tab.label,
+                            color = if (selectedTab == tab) Accent else Muted,
+                            fontSize = 11.sp,
                             fontWeight = if (selectedTab == tab) FontWeight.SemiBold else FontWeight.Normal,
-                            modifier = Modifier.clickable { selectedTab = tab }.padding(10.dp))
+                            modifier = Modifier.clickable { selectedTab = tab }.padding(vertical = 10.dp, horizontal = 3.dp)
+                        )
                     }
                 }
             }
@@ -75,18 +134,128 @@ fun EchoXApp() {
 }
 
 @Composable
+private fun Header() {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column {
+            Text("ECHOX", color = Accent, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.sp)
+            Text("Your sound, your space.", color = Muted, fontSize = 13.sp)
+        }
+        Text("v0.1", color = Muted, fontSize = 11.sp)
+    }
+}
+
+@Composable
+private fun ScreenHeading(title: String, subtitle: String) {
+    Column {
+        Text(title, color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(6.dp))
+        Text(subtitle, color = Muted, fontSize = 13.sp)
+    }
+}
+
+@Composable
+private fun TrackList(tracks: List<Track>, onSelect: (Track) -> Unit) {
+    if (tracks.isEmpty()) {
+        EmptyState("No matches", "Try another song, artist, or album.")
+    } else {
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(tracks, key = { it.id }) { track ->
+                TrackRow(track = track, onClick = { onSelect(track) })
+            }
+        }
+    }
+}
+
+@Composable
 private fun TrackRow(track: Track, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().background(Panel, RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        Surface(Modifier.size(44.dp), shape = RoundedCornerShape(10.dp), color = Color(0xFF302B42)) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(Panel, RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Surface(
+            modifier = Modifier.size(44.dp),
+            shape = RoundedCornerShape(10.dp),
+            color = Color(0xFF302B42)
+        ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Surface(Modifier.size(12.dp), shape = CircleShape, color = Accent) {}
             }
         }
-        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+        Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
             Text(track.title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             Text(track.artist, color = Muted, fontSize = 12.sp)
         }
         Text(track.durationLabel, color = Muted, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun MiniPlayer(track: Track, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(Color(0xFF242331), RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text("SELECTED TRACK", color = Accent, fontSize = 9.sp, letterSpacing = 1.4.sp, fontWeight = FontWeight.Bold)
+            Text(track.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            Text("Playback engine not connected yet", color = Muted, fontSize = 10.sp)
+        }
+        Text("›", color = Accent, fontSize = 24.sp)
+    }
+}
+
+@Composable
+private fun TrackDetail(track: Track) {
+    Column(
+        modifier = Modifier.fillMaxWidth().background(Panel, RoundedCornerShape(20.dp)).padding(22.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Surface(Modifier.size(150.dp), shape = RoundedCornerShape(24.dp), color = Color(0xFF302B42)) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Surface(Modifier.size(42.dp), shape = CircleShape, color = Accent) {}
+            }
+        }
+        Spacer(Modifier.height(20.dp))
+        Text(track.title, color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
+        Text(track.artist, color = Muted, fontSize = 14.sp)
+        Spacer(Modifier.height(8.dp))
+        Text("Selected · not playing yet", color = Accent, fontSize = 11.sp)
+    }
+}
+
+@Composable
+private fun SettingRow(title: String, description: String) {
+    Column(
+        modifier = Modifier.fillMaxWidth().background(Panel, RoundedCornerShape(14.dp)).padding(15.dp)
+    ) {
+        Text(title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(4.dp))
+        Text(description, color = Muted, fontSize = 12.sp)
+    }
+    Spacer(Modifier.height(8.dp))
+}
+
+@Composable
+private fun EmptyState(title: String, subtitle: String) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 30.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(5.dp))
+        Text(subtitle, color = Muted, fontSize = 12.sp)
     }
 }
