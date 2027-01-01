@@ -1,6 +1,6 @@
 # Windows Playback Backend Evaluation
 
-**Status:** evaluation only — no Windows playback engine has been selected.
+**Status:** provisional implementation selected — the Windows adapter calls the LibVLC C API directly through JNA. Physical playback and installer packaging are still unverified.
 
 EchoX needs a Windows audio backend that is reliable, redistributable, lightweight enough for modest PCs, and compatible with the project's format goals. The UI and local-file scanner must not depend directly on a specific engine.
 
@@ -12,16 +12,18 @@ EchoX needs a Windows audio backend that is reliable, redistributable, lightweig
 | libVLC through vlcj | Broad format and protocol support inherited from VLC; mature playback features. | vlcj is GPLv3. The current vlcj 5 development line requires VLC 4, which is still not a stable release; the stable 4.x line uses VLC 3. Distribution and license implications need an explicit decision. |
 | JavaFX Media | Straightforward JVM API and native media pipeline; simple to integrate with a Kotlin/JVM desktop target. | Documented audio formats are MP3, AAC in MP4/M4A, PCM WAV, and PCM AIFF. FLAC and Ogg are not in the documented set, so it does not meet EchoX's broad-format goal by itself. |
 
-## Current recommendation
+## Current decision
 
-Do not lock the product to a backend based only on a compile-time prototype.
+EchoX uses a small direct JNA binding to the LibVLC C API for the first Windows playback adapter. This deliberately avoids the GPLv3 vlcj Java wrapper while using the LGPL-2.1 LibVLC native library. The current adapter discovers a separately installed 64-bit VLC desktop application and plays local files; it does not bundle VLC or its plugins yet.
 
-1. Keep the shared `PlaybackEngine` boundary independent from the desktop implementation.
-2. Build small proof-of-concepts for Windows Media Foundation and JavaFX Media.
-3. Measure startup time, idle memory, playback stability, seeking, end-of-track behavior, supported codecs, installer size, and behavior on Windows 10.
-4. Revisit libVLC only if its codec breadth is essential and the project explicitly accepts the GPLv3/commercial licensing implications and native VLC deployment requirements.
+This is a provisional engineering choice, not a release-ready distribution decision. Before shipping, verify playback on Windows 10, supported codecs, seek behavior, error handling, native-library discovery, installer footprint, and LGPL obligations if LibVLC is bundled.
 
-The first Windows implementation should prioritize common local formats and graceful unsupported-format errors. Do not claim gapless, bit-perfect, ReplayGain, or exclusive-mode output until those behaviors are measured.
+1. Keep the shared UI and track model independent from LibVLC.
+2. Test common formats and unsupported-format errors on real Windows hardware.
+3. Measure startup time, idle memory, playback stability, seeking, end-of-track behavior, and installer size.
+4. Revisit Windows Media Foundation if the external VLC installation requirement is unacceptable or a smaller native runtime is preferable.
+
+Do not claim gapless, bit-perfect, ReplayGain, or exclusive-mode output until those behaviors are measured.
 
 ## References
 
