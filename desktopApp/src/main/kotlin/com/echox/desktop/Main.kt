@@ -4,6 +4,8 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import com.echox.app.EchoXApp
 import com.echox.app.model.Track
+import org.jaudiotagger.audio.AudioFileIO
+import org.jaudiotagger.tag.FieldKey
 import java.nio.file.Files
 import java.nio.file.Path
 import java.util.concurrent.Executors
@@ -12,7 +14,7 @@ import javax.swing.SwingUtilities
 import javax.swing.filechooser.FileSystemView
 
 private val scanExecutor = Executors.newSingleThreadExecutor()
-private val supportedAudioExtensions = setOf("mp3", "flac", "wav", "m4a", "aac", "ogg", "opus", "wma")
+private val supportedAudioExtensions = setOf("mp3", "flac", "wav", "m4a", "aac", "ogg", "opus", "wma", "aiff", "aif", "dsf")
 
 fun main() = application {
     Window(
@@ -52,19 +54,43 @@ private fun scanAudioFiles(root: Path): List<Track> {
                 Files.isRegularFile(path) &&
                     path.fileName.toString().substringAfterLast('.', "").lowercase() in supportedAudioExtensions
             }.forEach { path ->
-                val fileName = path.fileName.toString()
-                found += Track(
-                    id = path.toAbsolutePath().normalize().toString(),
-                    title = fileName.substringBeforeLast('.'),
-                    artist = "Unknown artist",
-                    album = path.parent?.fileName?.toString() ?: "Local files",
-                    durationLabel = "—",
-                    sourceUri = path.toUri().toString()
-                )
+                found += readTrack(path)
             }
         }
         found.sortedBy { it.title.lowercase() }
     } catch (_: Exception) {
         emptyList()
     }
+}
+
+private fun readTrack(path: Path): Track {
+    val fallbackTitle = path.fileName.toString().substringBeforeLast('.')
+    val fallbackAlbum = path.parent?.fileName?.toString() ?: "Local files"
+    val parsed = try {
+        AudioFileIO.read(path.toFile())
+    } catch (_: Exception) {
+        null
+    }
+
+    val tag = parsed?.tag
+    val durationMs = (parsed?.audioHeader?.trackLength?.toLong() ?: 0L) * 1_000L
+    val title = tag?.getFirst(FieldKey.TITLE)?.takeIf { it.isNotBlank() } ?: fallbackTitle
+    val artist = tag?.getFirst(FieldKey.ARTIST)?.takeIf { it.isNotBlank() } ?: "Unknown artist"
+    val album = tag?.getFirst(FieldKey.ALBUM)?.takeIf { it.isNotBlank() } ?: fallbackAlbum
+
+    return Track(
+        id = path.toAbsolutePath().normalize().toString(),
+        title = title,
+        artist = artist,
+        album = album,
+        durationLabel = formatDuration(durationMs),
+        sourceUri = path.toUri().toString(),
+        durationMs = durationMs
+    )
+}
+
+private fun formatDuration(durationMs: Long): String {
+    if (durationMs <= 0L) return "—"
+    val totalSeconds = durationMs / 1_000L
+    return "${totalSeconds / 60}:${(totalSeconds % 60).toString().padStart(2, '0')}"
 }
