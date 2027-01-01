@@ -5,7 +5,7 @@ Phases are ordered by dependency, not fixed calendar dates. Each phase should en
 ## Phase 0 — Product and technical foundation
 - [x] Define vision, platforms, principles, and first-release boundaries.
 - [x] Draft architecture, stack, and phased roadmap.
-- [ ] Review and accept initial technical decisions.
+- [x] Review and accept the initial platform and architecture direction (ADR 0001).
 - [ ] Generate a minimal Kotlin Multiplatform project from the official template.
 - [ ] Record prototype findings and architecture decisions.
 
