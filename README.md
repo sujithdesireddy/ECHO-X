@@ -16,6 +16,7 @@ The project has an initial **Kotlin Multiplatform application scaffold** for And
 - [Provider Integration Policy](docs/PROVIDER_INTEGRATION_POLICY.md) — rules for compliant service integrations.
 - [Build Guide](docs/BUILDING.md) — requirements and build commands.
 - [Third-party Notices](docs/THIRD_PARTY_NOTICES.md) — external libraries and license notes.
+- [Windows Playback Evaluation](docs/WINDOWS_PLAYBACK_EVALUATION.md) — backend trade-offs and selection criteria.
 - [ADR 0001](docs/decisions/0001-platform-and-architecture.md) — initial cross-platform architecture decision.
 
 ## Guiding principles
