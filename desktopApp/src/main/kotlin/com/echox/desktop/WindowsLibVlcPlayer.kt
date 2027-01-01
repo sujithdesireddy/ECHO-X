@@ -17,6 +17,7 @@ import java.nio.file.Paths
  */
 class WindowsLibVlcPlayer {
     interface LibVlc : Library {
+        fun libvlc_get_version(): String?
         fun libvlc_new(argc: Int, argv: Array<String>): Pointer?
         fun libvlc_release(instance: Pointer)
         fun libvlc_media_new_path(instance: Pointer, path: String): Pointer?
@@ -95,6 +96,11 @@ class WindowsLibVlcPlayer {
                 "Could not load 64-bit LibVLC. Install the 64-bit VLC desktop application.",
                 error
             )
+        }
+
+        val vlcVersion = loaded.libvlc_get_version().orEmpty()
+        if (!vlcVersion.startsWith("3.")) {
+            throw IllegalStateException("EchoX currently targets LibVLC 3.x; detected '$vlcVersion'.")
         }
 
         val pluginDirectory = File(vlcDirectory, "plugins")
