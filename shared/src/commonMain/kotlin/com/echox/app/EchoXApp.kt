@@ -19,7 +19,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.echox.app.data.SampleLibrary
 import com.echox.app.model.Track
 
 private val Ink = Color(0xFF101116)
@@ -65,9 +64,19 @@ fun EchoXApp(
                     AppTab.LISTEN -> {
                         ScreenHeading("Good music. No noise.", "A quieter place for the music you love.")
                         Spacer(Modifier.height(24.dp))
-                        ScreenHeading("Recently added", "A small preview library for the first build.")
+                        ScreenHeading("Your music", "Your collection, ready when you are.")
                         Spacer(Modifier.height(12.dp))
-                        TrackList(SampleLibrary.tracks.take(3)) { selectedTrack = it }
+                        if (onScanLibrary != null) {
+                            ScanLibraryAction {
+                                onScanLibrary { scanned -> libraryTracks = scanned }
+                            }
+                            Spacer(Modifier.height(10.dp))
+                        }
+                        if (libraryTracks.isEmpty()) {
+                            EmptyState("Your first listen starts here", "Scan your music folder or device to build your library.")
+                        } else {
+                            TrackList(libraryTracks.take(8)) { selectedTrack = it }
+                        }
                     }
                     AppTab.LIBRARY -> {
                         ScreenHeading("Your library", "Your collection, organized your way.")
@@ -128,7 +137,7 @@ fun EchoXApp(
                         Spacer(Modifier.height(18.dp))
                         SettingRow("Library", "Local-first. No account required.")
                         SettingRow("Privacy", "Your collection stays on your device.")
-                        SettingRow("Playback", "Platform audio engines are coming next.")
+                        SettingRow("Playback", "Android Media3 and a provisional Windows VLC adapter are connected.")
                         SettingRow("Appearance", "EchoX dark theme preview")
                     }
                 }
@@ -180,6 +189,18 @@ private fun ScreenHeading(title: String, subtitle: String) {
         Spacer(Modifier.height(6.dp))
         Text(subtitle, color = Muted, fontSize = 13.sp)
     }
+}
+
+@Composable
+private fun ScanLibraryAction(onClick: () -> Unit) {
+    Text(
+        "SCAN YOUR MUSIC  ↗",
+        color = Accent,
+        fontSize = 11.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 1.2.sp,
+        modifier = Modifier.clickable(onClick = onClick).padding(vertical = 10.dp)
+    )
 }
 
 @Composable
@@ -236,7 +257,12 @@ private fun MiniPlayer(track: Track, onOpen: () -> Unit, onPlay: ((Track) -> Uni
         Column(modifier = Modifier.weight(1f)) {
             Text("SELECTED TRACK", color = Accent, fontSize = 9.sp, letterSpacing = 1.4.sp, fontWeight = FontWeight.Bold)
             Text(track.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-            Text(if (onPlay != null) "Playback ready" else "Playback unavailable on this platform", color = Muted, fontSize = 10.sp)
+            Text(
+                if (onPlay != null && track.sourceUri != null) "Tap PLAY / PAUSE to control audio"
+                else "Select a local track from your library",
+                color = Muted,
+                fontSize = 10.sp
+            )
         }
         if (onPlay != null && track.sourceUri != null) {
             Text(
@@ -267,7 +293,7 @@ private fun TrackDetail(track: Track) {
         Text(track.title, color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
         Text(track.artist, color = Muted, fontSize = 14.sp)
         Spacer(Modifier.height(8.dp))
-        Text("Selected · not playing yet", color = Accent, fontSize = 11.sp)
+        Text("Selected track · use the mini player controls", color = Accent, fontSize = 11.sp)
     }
 }
 
