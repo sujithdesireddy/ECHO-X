@@ -22,7 +22,7 @@ Phases are ordered by dependency, not fixed calendar dates. Each phase should en
 **Exit:** both targets build and navigate cleanly; Android build verification remains open.
 
 ## Phase 2 — Local library
-- [ ] Implement Android media access and user-selected folder access.
+- [x] Add an Android MediaStore scanner with runtime audio permission handling.\n- [ ] Add Android user-selected folder access and verify scanning on physical devices.
 - [ ] Implement Windows folder selection and scanning.
 - [ ] Read common audio metadata and artwork.
 - [ ] Persist library records and scan state.
@@ -32,7 +32,7 @@ Phases are ordered by dependency, not fixed calendar dates. Each phase should en
 **Exit:** a persistent local library works on both platforms.
 
 ## Phase 3 — Playback
-- [ ] Integrate Android Media3.
+- [x] Add the Android Media3 playback-service and media-session foundation.\n- [ ] Connect UI controls to Media3 and verify background playback on a physical device.
 - [ ] Prototype and select the Windows playback backend.
 - [x] Implement platform-independent queue state, next/previous, shuffle, and repeat rules (unit tests added).\n- [ ] Connect queue state to real platform playback engines and implement play/pause/seek.
 - [ ] Add Android background playback and media-session controls.
