@@ -6,6 +6,7 @@ plugins {
 dependencies {
     implementation(projects.shared)
     implementation(compose.desktop.currentOs)
+    implementation("net.jthink:jaudiotagger:3.0.1")
 }
 compose.desktop {
     application {
