@@ -2,7 +2,7 @@
 
 ## Requirements
 - JDK 17
-- Android SDK with Android API 37 for Android builds
+- Android SDK with Android API 36 for Android builds
 - Windows 10 or later for the Windows desktop app
 
 The checked-in Gradle wrapper downloads and uses the pinned Gradle 9.6.1 distribution.
