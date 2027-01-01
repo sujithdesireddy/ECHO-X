@@ -33,7 +33,7 @@ Phases are ordered by dependency, not fixed calendar dates. Each phase should en
 
 ## Phase 3 — Playback
 - [x] Add the Android Media3 playback-service and media-session foundation.\n- [x] Connect basic Android UI play/pause to Media3 through MediaController.\n- [ ] Verify background playback, audio focus, and media notifications on a physical device.
-- [ ] Prototype and select the Windows playback backend.
+- [x] Add a provisional Windows LibVLC/JNA playback adapter; it currently requires a matching 64-bit VLC installation.\n- [ ] Validate Windows playback formats, lifecycle, seeking, and packaging on real hardware.
 - [x] Implement platform-independent queue state, next/previous, shuffle, and repeat rules (unit tests added).\n- [ ] Connect queue state to real platform playback engines and implement play/pause/seek.
 - [ ] Add Android background playback and media-session controls.
 - [ ] Add Windows media keys and keyboard shortcuts where supported.
