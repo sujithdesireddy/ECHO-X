@@ -36,9 +36,10 @@ private enum class AppTab(val label: String) {
 }
 
 @Composable
-fun EchoXApp() {
+fun EchoXApp(onScanLibrary: (((List<Track>) -> Unit) -> Unit)? = null) {
     var selectedTab by remember { mutableStateOf(AppTab.LISTEN) }
     var selectedTrack by remember { mutableStateOf<Track?>(null) }
+    var libraryTracks by remember { mutableStateOf(emptyList<Track>()) }
     var searchQuery by remember { mutableStateOf("") }
 
     MaterialTheme(
@@ -67,8 +68,25 @@ fun EchoXApp() {
                     }
                     AppTab.LIBRARY -> {
                         ScreenHeading("Your library", "Your collection, organized your way.")
-                        Spacer(Modifier.height(20.dp))
-                        TrackList(SampleLibrary.tracks) { selectedTrack = it }
+                        Spacer(Modifier.height(12.dp))
+                        if (onScanLibrary != null) {
+                            Text(
+                                "SCAN THIS DEVICE  ↗",
+                                color = Accent,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 1.2.sp,
+                                modifier = Modifier.clickable {
+                                    onScanLibrary { scanned -> libraryTracks = scanned }
+                                }.padding(vertical = 10.dp)
+                            )
+                        }
+                        Spacer(Modifier.height(10.dp))
+                        if (libraryTracks.isEmpty()) {
+                            EmptyState("Your library is waiting", "Scan this device to find your local music.")
+                        } else {
+                            TrackList(libraryTracks) { selectedTrack = it }
+                        }
                     }
                     AppTab.SEARCH -> {
                         ScreenHeading("Find your sound", "Search your music collection.")
@@ -82,12 +100,16 @@ fun EchoXApp() {
                             shape = RoundedCornerShape(14.dp)
                         )
                         Spacer(Modifier.height(14.dp))
-                        val matches = SampleLibrary.tracks.filter {
+                        val matches = libraryTracks.filter {
                             it.title.contains(searchQuery, ignoreCase = true) ||
                                 it.artist.contains(searchQuery, ignoreCase = true) ||
                                 it.album.contains(searchQuery, ignoreCase = true)
                         }
-                        TrackList(matches) { selectedTrack = it }
+                        if (libraryTracks.isEmpty()) {
+                            EmptyState("No local library yet", "Scan your device from the Library tab first.")
+                        } else {
+                            TrackList(matches) { selectedTrack = it }
+                        }
                     }
                     AppTab.NOW_PLAYING -> {
                         ScreenHeading("Now playing", "Playback will connect here in the next milestone.")
