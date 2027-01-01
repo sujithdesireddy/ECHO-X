@@ -87,10 +87,9 @@ class WindowsLibVlcPlayer {
         val vlcDirectory = locateVlcDirectory()
         NativeLibrary.addSearchPath("libvlc", vlcDirectory.absolutePath)
         System.setProperty("jna.library.path", vlcDirectory.absolutePath)
-        System.setProperty("jna.encoding", "UTF-8")
-
+        val options = mapOf(Library.OPTION_STRING_ENCODING to "UTF-8")
         val loaded = try {
-            Native.load("libvlc", LibVlc::class.java)
+            Native.load("libvlc", LibVlc::class.java, options)
         } catch (error: LinkageError) {
             throw IllegalStateException(
                 "Could not load 64-bit LibVLC. Install the 64-bit VLC desktop application.",
