@@ -4,7 +4,7 @@
 
 EchoX is an independent music player project for **Android and Windows**, focused on a beautiful local music library, reliable playback, efficient resource use, and carefully selected online integrations.
 
-The project is in its **technical foundation** stage. Product direction and initial architecture decisions are documented; the Kotlin application scaffold and playback prototypes are the next milestones.
+The project has an initial **Kotlin Multiplatform application scaffold** for Android and Windows desktop, with a shared Compose UI preview and GitHub Actions build jobs. Playback and real local-library access are not implemented yet.
 
 ## Project documents
 
@@ -14,6 +14,7 @@ The project is in its **technical foundation** stage. Product direction and init
 - [Roadmap](ROADMAP.md) — phased development plan and exit criteria.
 - [Contributing](CONTRIBUTING.md) — contribution and change guidelines.
 - [Provider Integration Policy](docs/PROVIDER_INTEGRATION_POLICY.md) — rules for compliant service integrations.
+- [Build Guide](docs/BUILDING.md) — requirements and build commands.
 - [ADR 0001](docs/decisions/0001-platform-and-architecture.md) — initial cross-platform architecture decision.
 
 ## Guiding principles
@@ -40,7 +41,7 @@ These are proposals until validated in working prototypes. See [TECH_STACK.md](T
 
 ## Development status
 
-No production features are implemented yet. The next milestone is to generate a minimal Kotlin Multiplatform project, verify Android and Windows builds, and prototype platform playback before expanding the architecture.
+The first app shell is in place: shared track model, preview library, Compose interface, Android entry point, Windows desktop entry point, and CI build workflow. The next milestone is build verification followed by real local-file discovery and playback prototypes.
 
 ## Responsible integrations
 
