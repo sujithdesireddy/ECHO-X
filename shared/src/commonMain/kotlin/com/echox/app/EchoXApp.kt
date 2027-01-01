@@ -36,7 +36,10 @@ private enum class AppTab(val label: String) {
 }
 
 @Composable
-fun EchoXApp(onScanLibrary: (((List<Track>) -> Unit) -> Unit)? = null) {
+fun EchoXApp(
+    onScanLibrary: (((List<Track>) -> Unit) -> Unit)? = null,
+    onPlayTrack: ((Track) -> Unit)? = null
+) {
     var selectedTab by remember { mutableStateOf(AppTab.LISTEN) }
     var selectedTrack by remember { mutableStateOf<Track?>(null) }
     var libraryTracks by remember { mutableStateOf(emptyList<Track>()) }
@@ -132,7 +135,7 @@ fun EchoXApp(onScanLibrary: (((List<Track>) -> Unit) -> Unit)? = null) {
 
                 Spacer(Modifier.weight(1f))
                 if (selectedTrack != null) {
-                    MiniPlayer(selectedTrack!!) { selectedTab = AppTab.NOW_PLAYING }
+                    MiniPlayer(selectedTrack!!, onOpen = { selectedTab = AppTab.NOW_PLAYING }, onPlay = onPlayTrack)
                     Spacer(Modifier.height(12.dp))
                 }
                 Row(
@@ -222,11 +225,11 @@ private fun TrackRow(track: Track, onClick: () -> Unit) {
 }
 
 @Composable
-private fun MiniPlayer(track: Track, onClick: () -> Unit) {
+private fun MiniPlayer(track: Track, onOpen: () -> Unit, onPlay: ((Track) -> Unit)?) {
     Row(
         modifier = Modifier.fillMaxWidth()
             .background(Color(0xFF242331), RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick)
+            .clickable(onClick = onOpen)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -235,7 +238,17 @@ private fun MiniPlayer(track: Track, onClick: () -> Unit) {
             Text(track.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium)
             Text("Playback engine not connected yet", color = Muted, fontSize = 10.sp)
         }
-        Text("›", color = Accent, fontSize = 24.sp)
+        if (onPlay != null && track.sourceUri != null) {
+            Text(
+                "PLAY",
+                color = Accent,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.clickable { onPlay(track) }.padding(10.dp)
+            )
+        } else {
+            Text("›", color = Accent, fontSize = 24.sp)
+        }
     }
 }
 
