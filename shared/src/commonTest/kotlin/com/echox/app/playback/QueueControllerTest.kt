@@ -50,6 +50,35 @@ class QueueControllerTest {
     }
 
     @Test
+    fun shuffleChoosesAnotherTrack() {
+        val queue = QueueController(kotlin.random.Random(7))
+        queue.setQueue(tracks, startIndex = 0)
+        queue.toggleShuffle()
+
+        val next = queue.next()
+
+        assertEquals(false, next?.id == "one")
+        assertEquals(true, queue.state.shuffleEnabled)
+    }
+
+    @Test
+    fun previousWrapsWhenRepeatAllIsEnabled() {
+        val queue = QueueController()
+        queue.setQueue(tracks, startIndex = 0)
+        queue.setRepeatMode(RepeatMode.ALL)
+
+        assertEquals("three", queue.previous()?.id)
+    }
+
+    @Test
+    fun requestedStartIndexIsClamped() {
+        val queue = QueueController()
+        queue.setQueue(tracks, startIndex = 99)
+
+        assertEquals("three", queue.state.currentTrack?.id)
+    }
+
+    @Test
     fun emptyQueueDoesNotCrash() {
         val queue = QueueController()
 
