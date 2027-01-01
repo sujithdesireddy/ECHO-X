@@ -87,6 +87,7 @@ class WindowsLibVlcPlayer {
         val vlcDirectory = locateVlcDirectory()
         NativeLibrary.addSearchPath("libvlc", vlcDirectory.absolutePath)
         System.setProperty("jna.library.path", vlcDirectory.absolutePath)
+        System.setProperty("jna.encoding", "UTF-8")
 
         val loaded = try {
             Native.load("libvlc", LibVlc::class.java)
