@@ -9,6 +9,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.echox.app.EchoXApp
@@ -85,7 +86,17 @@ class MainActivity : ComponentActivity() {
     private fun startTrack(track: Track) {
         val uri = track.sourceUri ?: return
         val controller = mediaController ?: return
-        controller.setMediaItem(MediaItem.fromUri(uri))
+        val mediaItem = MediaItem.Builder()
+            .setUri(uri)
+            .setMediaMetadata(
+                MediaMetadata.Builder()
+                    .setTitle(track.title)
+                    .setArtist(track.artist)
+                    .setAlbumTitle(track.album)
+                    .build()
+            )
+            .build()
+        controller.setMediaItem(mediaItem)
         controller.prepare()
         controller.play()
         pendingTrack = null
