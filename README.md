@@ -1,0 +1,48 @@
+# EchoX
+
+> Listen freely. Organize beautifully. Experience music differently.
+
+EchoX is an independent music player project for **Android and Windows**, focused on a beautiful local music library, reliable playback, efficient resource use, and carefully selected online integrations.
+
+The project is currently in its **planning and technical foundation** stage. Implementation has not started yet.
+
+## Project documents
+
+- [Project Brief](PROJECT_BRIEF.md) — vision, users, principles, and first-release scope.
+- [Architecture](ARCHITECTURE.md) — layers, playback boundaries, data flow, and validation decisions.
+- [Technical Stack](TECH_STACK.md) — proposed technologies and platform considerations.
+- [Roadmap](ROADMAP.md) — phased development plan and exit criteria.
+
+## Guiding principles
+
+- Local music must work offline and without an account.
+- Playback reliability and performance come before decorative features.
+- Android and Windows should share core behavior while using native platform capabilities where appropriate.
+- Provider integrations must use official APIs/SDKs and respect licensing, subscription, and developer policies.
+- Personal library data stays local unless the user explicitly enables a sync feature.
+
+## Current direction
+
+| Area | Direction |
+|---|---|
+| Platforms | Android + Windows |
+| Language | Kotlin |
+| Shared UI | Kotlin Multiplatform + Compose Multiplatform |
+| Android playback | AndroidX Media3 |
+| Windows playback | To be selected after a prototype |
+| Local database | SQLDelight (proposed) |
+| Networking | Ktor (where needed) |
+
+These are proposals until validated in working prototypes. See [TECH_STACK.md](TECH_STACK.md).
+
+## Development status
+
+No production features are implemented yet. The next milestone is to generate a minimal Kotlin Multiplatform project, verify Android and Windows builds, and prototype platform playback before expanding the architecture.
+
+## Responsible integrations
+
+EchoX will not scrape protected services, bypass DRM, or extract audio streams. Search, metadata, playlist access, account linking, and playback are separate capabilities; each provider will be integrated only to the extent its official rules permit.
+
+## License
+
+A project license has not yet been selected. Until a license is added, do not assume that the code is available for reuse, redistribution, or modification.
