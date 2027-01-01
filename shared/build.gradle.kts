@@ -21,5 +21,8 @@ kotlin {
             implementation(libs.compose.ui)
             implementation(libs.compose.ui.tooling.preview)
         }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
     }
 }
