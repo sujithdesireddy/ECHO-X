@@ -43,7 +43,7 @@ These are proposals until validated in working prototypes. See [TECH_STACK.md](T
 
 ## Development status
 
-The app shell includes shared Listen, Library, Search, Now Playing, and Settings screens. The shared queue controller covers next/previous selection, shuffle, and repeat rules, with common unit tests. Android has a MediaStore scanner, runtime audio permission handling, and a Media3 playback-service/controller foundation. Windows has folder selection, audio-file discovery, and metadata extraction. Build verification is ongoing; physical-device playback validation and the Windows playback backend remain open.
+The app shell includes shared Listen, Library, Search, Now Playing, and Settings screens. The shared queue controller covers next/previous selection, shuffle, and repeat rules, with common unit tests. Android has a MediaStore scanner, runtime audio permission handling, and basic local play/pause connected to a Media3 playback service/controller. Windows has folder selection, audio-file discovery, and metadata extraction. Build verification is ongoing; physical-device playback validation and the Windows playback backend remain open.
 
 ## Responsible integrations
 
